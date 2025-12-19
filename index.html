@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayeser Fındık - Ezme Hesaplayıcı</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="brown">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f7f3f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
+        .card { background: #ffffff; padding: 25px; border-radius: 25px; box-shadow: 0 15px 35px rgba(93, 64, 55, 0.15); width: 100%; max-width: 400px; border: 2px solid #e0d5c8; text-align: center; }
+        
+        /* Logo Alanı */
+        .logo-container { margin-bottom: 15px; }
+        .logo { width: 100px; height: 100px; object-fit: contain; border-radius: 50%; border: 3px solid #8d6e63; background: #fff; padding: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        
+        h1 { color: #5d4037; margin: 5px 0 0 0; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        p.subtitle { color: #a1887f; margin-bottom: 25px; font-size: 14px; font-weight: 500; }
+        
+        .input-group { text-align: left; margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-weight: 700; color: #795548; font-size: 14px; }
+        input { width: 100%; padding: 15px; border: 2px solid #efebe9; border-radius: 12px; box-sizing: border-box; font-size: 18px; outline: none; transition: all 0.3s; background-color: #fafafa; }
+        input:focus { border-color: #8d6e63; background-color: #fff; box-shadow: 0 0 8px rgba(141, 110, 99, 0.2); }
+        
+        .result-box { margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #8d6e63 0%, #5d4037 100%); color: white; border-radius: 18px; box-shadow: 0 8px 20px rgba(93, 64, 55, 0.3); }
+        .result-item { font-size: 15px; opacity: 0.9; margin-bottom: 5px; }
+        .highlight { font-size: 28px; font-weight: bold; display: block; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        
+        .footer { font-size: 11px; margin-top: 25px; color: #d7ccc8; border-top: 1px solid #f0e6e1; padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo-container">
+        <img src="https://i.ibb.co/Csqj11m/ayeser-logo.png" alt="Ayeser Fındık Logo" class="logo">
+    </div>
+    
+    <h1>AYESER FINDIK</h1>
+    <p class="subtitle">Hassas Oran Hesaplayıcı</p>
+    
+    <div class="input-group">
+        <label for="findik">Mevcut Fındık İçi (Gram):</label>
+        <input type="number" id="findik" placeholder="Örn: 850" oninput="hesapla()" inputmode="decimal">
+    </div>
+
+    <div class="input-group">
+        <label for="oran">İstenen Şeker Oranı (%):</label>
+        <input type="number" id="oran" value="20" oninput="hesapla()" inputmode="decimal">
+    </div>
+
+    <div class="result-box">
+        <div class="result-item">Eklenecek Şeker Miktarı</div>
+        <span id="seker" class="highlight">0 gr</span>
+        <hr style="opacity: 0.2; margin: 15px 0;">
+        <div class="result-item">Toplam Üretilecek Ezme</div>
+        <span id="toplam" class="highlight">0 gr</span>
+    </div>
+    
+    <div class="footer">
+        Ayeser Fındık İşletme Aracı v1.0
+    </div>
+</div>
+
+<script>
+    function hesapla() {
+        let findik = parseFloat(document.getElementById('findik').value);
+        let oran = parseFloat(document.getElementById('oran').value);
+        
+        if (findik > 0 && oran >= 0 && oran < 100) {
+            // Matematik: Toplam karışımın %oran'ı şeker olacaksa
+            // fındık = toplam * (100-oran)/100
+            // şeker = (findik * oran) / (100 - oran)
+            let seker = (findik * oran) / (100 - oran);
+            let toplam = findik + seker;
+
+            document.getElementById('seker').innerText = seker.toLocaleString('tr-TR', {maximumFractionDigits: 1}) + " gr";
+            document.getElementById('toplam').innerText = toplam.toLocaleString('tr-TR', {maximumFractionDigits: 1}) + " gr";
+        } else {
+            document.getElementById('seker').innerText = "0 gr";
+            document.getElementById('toplam').innerText = "0 gr";
+        }
+    }
+</script>
+
+</body>
+</html>
